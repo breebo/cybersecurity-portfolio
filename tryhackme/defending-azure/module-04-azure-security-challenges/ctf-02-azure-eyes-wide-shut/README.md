@@ -142,14 +142,14 @@ Alright, let’s begin!
 Your lab environment should be set up so let’s take a look.
 
 
-![Azure landing page](azure-ews-01-landing_page-M.png)
+![Azure landing page](images/azure-ews-01-landing_page-M.png)
 
 
 I see virtual machines, so I would check there first. 
 If we have or can find the right credentials to remotely log in via the virtual machines, then we might might be able to access things we shouldn't. 
 
 
-![Virtual Machines](azure-ews-02-virtual_machines.png)
+![Virtual Machines](images/azure-ews-02-virtual_machines.png)
 
 
 We see one Virtual Machine called LinuxVM, so let’s see if we can access the VM we can access with our password from recon: WhereIsMyMind$#@!
@@ -157,14 +157,14 @@ We see one Virtual Machine called LinuxVM, so let’s see if we can access the V
 Start by clicking the LinuxVM in Azure to get more info.
 
 
-![LinuxVM information](azure-ews-03-LinuxVM_info-M.png)
+![LinuxVM information](images/azure-ews-03-LinuxVM_info-M.png)
 
 
 Now, we can see a lot of information, feel free to look around, but our goal is to try to access the resource "LinuxVM" so let's navigate to the "Connect" section in our LinuxVM screen.
 Expand the "Connect" section and then click "Connect" (above "Bastion").
 
 
-![Navigate to Connect Page](azure-ews-04-LinuxVM_connections-M.png)
+![Navigate to Connect Page](images/azure-ews-04-LinuxVM_connections-M.png)
 
 
 
@@ -181,7 +181,7 @@ Paste that into your terminal and hit enter.
 It will prompt you for a password so let's try to password we found during recon (If it doesn't prompt, type yes and press enter to get past the "Are you sure you want to continue connecting" prompt).
 
 
-![SSH into LinuxVM](azure-ews-05-LinuxVM_ssh.png)
+![SSH into LinuxVM](images/azure-ews-05-LinuxVM_ssh.png)
 
 
 Now, let’s try authenticating to Azure and gathering more information about our VM. We will use the following command:
@@ -195,7 +195,7 @@ The `api-version` selects the appropriate endpoint version, and the `resource` i
 Lastly the `-H` adds the HTTP header which needs the `Metadata` set to `true`.
 
 
-![Authenticate to Azure](azure-ews-06-azure_authentication.png)
+![Authenticate to Azure](images/azure-ews-06-azure_authentication.png)
 
 
 Now, let’s install the Azure CLI so we can handle everything in our terminal.
@@ -216,7 +216,7 @@ The `--identity` selects our current managed identity, so this command logs us i
 You could also use az login and the token you retrieved earlier to login, but no need, we already have access.
 
 
-![Azure Login CLI](azure-ews-07-az_login.png)
+![Azure Login CLI](images/azure-ews-07-az_login.png)
 
 
 Now take a look at your output.
@@ -224,7 +224,7 @@ There are a few things to notice.
 First, we can now see information about subscription and identity which should match what we saw in our Azure portal.
 
 
-![Confirm Azure Portal Details](azure-ews-08-confirm_azure_details-M.png)
+![Confirm Azure Portal Details](images/azure-ews-08-confirm_azure_details-M.png)
 
 
 Great, now we have confirmed we are logged in correctly.
@@ -243,7 +243,7 @@ Now let's explore which resources we have access to:
 This tells Azure to `list` the resources associated with our `resource-group` and display them to us (`-o` asks it to output the results) as a `table`.
 
 
-![Check what we can access](azure-ews-10-check_access-M.png)
+![Check what we can access](images/azure-ews-10-check_access-M.png)
 
 
 Here we can see several things, but the one that should interest us is the key vault as that is probably where our flag is.
@@ -253,7 +253,7 @@ Let's try to access that key vault:
 `az keyvault show --name <vault name as in resource list> --resource-group <your resource group id>`
 
 
-![Show Key Vault](azure-ews-11-show_keyvault.png)
+![Show Key Vault](images/azure-ews-11-show_keyvault.png)
 
 
 Great, it looks like we have `"enableRbacAuthorization"` set to `true` which means that RBAC roles control Key Vault access. 
@@ -269,7 +269,7 @@ Let's break down the command: `az` calls the Azure CLI, `vm identity show` retri
 Your query will be case sensitive, so if nothing comes back check your cases in the command.
 
 
-![Retrieve Principal ID](azure-ews-12-show_principalId.png)
+![Retrieve Principal ID](images/azure-ews-12-show_principalId.png)
 
 
 Great, now that we have our Principal ID, we can use that to see what RBAC roles we have as the LinuxVM.
@@ -279,9 +279,9 @@ Great, now that we have our Principal ID, we can use that to see what RBAC roles
 Breaking this one down: `az` calls the Azure CLI, `role assignment list` lists assigned RBAC roles, `--all` asks for every role, `--assignee-object-id` specifies to use the Principal ID, and output this (`-o`) in `json` format.
 
 
-![RBAC role list 1](azure-ews-13-show_RBAC-M.png)
+![RBAC role list 1](images/azure-ews-13-show_RBAC-M.png)
 
-![RBAC rle list 2](azure-ews-14-show_RBAC-2-M.png)
+![RBAC role list 2](images/azure-ews-14-show_RBAC-2-M.png)
 
 
 Looks like we have two roles: Key Vault Data Access Administrator and Reader.
@@ -295,7 +295,7 @@ In his case, we are making our LinuxVM a "Key Vault Secrest User" which will let
 The `--scope` tells us where we want to allow the role's permissions to apply, in our case we are specifying that we want to be able to read secrest in the Key Vault we found earlier.
 
 
-![Add Key Vault Secrets User role](azure-ews-15-add_KVSU.png)
+![Add Key Vault Secrets User role](images/azure-ews-15-add_KVSU.png)
 
 
 Let's check our assigned roles again and see if it updated.
@@ -304,7 +304,7 @@ You can use the up arrow key to cycle up to our earlier command or type it anew:
 `az role assignment list --all --assignee-object-id <LinuxVM PrincipalId> -o json`
 
 
-![View Key Vault Secrets User role](azure-ews-16-view_KVSU-M.png)
+![View Key Vault Secrets User role](images/azure-ews-16-view_KVSU-M.png)
 
 
 And there it is! 
@@ -315,7 +315,7 @@ We should be able to look into the Key Vault secrest now within our current Linu
 This commands tells Azure to `list` the secrest within the vault specified with `--vault-name` 
 
 
-![List of Key Vault Secrets](azure-ews-17-secret_list-M.png)
+![List of Key Vault Secrets](images/azure-ews-17-secret_list-M.png)
 
 
 Now look through the information and check the "id" field - it looks like we have a flag!
@@ -327,7 +327,7 @@ Let's view the flag using the following command:
 This tells Azure to who us the secrest of the specified vault as before and `--name` specifies the name of what we want to show.
 
 
-![Azure: Eyes Wide Shut FLAG](azure-ews-19-flag_Censored.png)
+![Azure: Eyes Wide Shut FLAG](images/azure-ews-19-flag_Censored.png)
 
 
 And there is our flag! Congratulations!
