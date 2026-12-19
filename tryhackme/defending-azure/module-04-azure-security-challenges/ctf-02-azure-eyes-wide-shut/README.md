@@ -1,4 +1,4 @@
-# Walkthrough: Azure: Eyes Wide Shut
+# Write-up: "Azure: Eyes Wide Shut"
 TryHackMe
 
 Pathway: Defending Azure
