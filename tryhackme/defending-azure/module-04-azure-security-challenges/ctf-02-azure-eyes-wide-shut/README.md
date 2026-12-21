@@ -13,13 +13,7 @@ In this CTF scenario you will engaging in a cloud penetration test of your clien
 
 
 ## TASK 1: Introduction
-You are a cloud pentester and have been tasked with reconnaissance and attacking your clients cloud environment with the following Rules of Engagement:
-Even if you can after successful privilege escalation or lateral movement:
-- Do NOT create additional users 
-- Do NOT modify existing users 
-- Do NOT tamper with this Azure tenant by any means 
-- This is a shared training tenant, and hence, respect the integrity of the environment 
-- Leave it as you found it 
+You are a cloud pentester and have been tasked with reconnaissance and attacking your clients cloud environment.
 
 Connecting to the Azure cloud labs can be tricky. It is best to follow the tutorials within the earlier labs precisely to ensure now errors in setup.
 
@@ -30,7 +24,7 @@ A few trouble shooting options:
 2. Check deployment of the resource manager that is usually on the initial screen and see what is accessible in the lab. In this case we see LinuxVM and LinuxVM1, so go to the Virtual Machines in Computer Infrastructure. This should be on the first screen you see, if you can’t find it using the search bar. There, you will see a table where one of the columns should say “Status” where you can check that the status of the VM is “Running”. If it says “Creating” just wait a bit and use the refresh option within the “Virtual Machines” menu to refresh the table and check the status again.
 3. The step(s) above were valid as of last test on: 
    
-   December 2026
+   18 December 2026
 
 
 ## TASK 2: Managed Identities
