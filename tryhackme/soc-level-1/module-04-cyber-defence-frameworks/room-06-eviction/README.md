@@ -8,6 +8,8 @@ Module: Cyber Defence Frameworks
 
 Difficulty: Easy
 
+Write-up completed: October 2026
+
 
 ### Description:
 Walkthrough for the room “Eviction”. 

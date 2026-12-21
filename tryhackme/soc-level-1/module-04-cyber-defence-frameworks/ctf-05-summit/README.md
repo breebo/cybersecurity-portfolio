@@ -10,6 +10,8 @@ Module: Cyber Defence Frameworks
 
 Difficulty: Easy
 
+Write-up completed: October 2026
+
 ### Scenario Description (directly from TryHackMe): 
 
 **Objective**
