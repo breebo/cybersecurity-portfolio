@@ -17,6 +17,6 @@ This portfolio is maintained and updated as I learn and develop my cybersecutiy 
 
 [CTF: Azure: Eyes Wide Shut](tryhackme/defending-azure/module-04-azure-security-challenges/ctf-02-azure-eyes-wide-shut/README.md)
 
-
+[CTF: Azure: Hoppity Hop](tryhackme/defending-azure/module-04-azure-security-challenges/ctf-03-azure-hoppity-hopREADME.md)
 
 More write-ups and projects wil be added over time as I revisit previous rooms and pathways.
